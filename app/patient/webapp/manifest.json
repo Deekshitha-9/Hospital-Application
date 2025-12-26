@@ -1,0 +1,192 @@
+{
+  "_version": "1.76.0",
+  "sap.app": {
+    "id": "patient",
+    "type": "application",
+    "i18n": "i18n/i18n.properties",
+    "applicationVersion": {
+      "version": "0.0.1"
+    },
+    "title": "{{appTitle}}",
+    "description": "{{appDescription}}",
+    "resources": "resources.json",
+    "sourceTemplate": {
+      "id": "@sap/generator-fiori:lrop",
+      "version": "1.19.6",
+      "toolsId": "123a81eb-4dd9-4ec2-8dac-95809ecd5a82"
+    },
+    "dataSources": {
+      "mainService": {
+        "uri": "/odata/v4/myservice/",
+        "type": "OData",
+        "settings": {
+          "annotations": [],
+          "odataVersion": "4.0"
+        }
+      }
+    }
+  },
+  "sap.ui": {
+    "technology": "UI5",
+    "icons": {
+      "icon": "",
+      "favIcon": "",
+      "phone": "",
+      "phone@2": "",
+      "tablet": "",
+      "tablet@2": ""
+    },
+    "deviceTypes": {
+      "desktop": true,
+      "tablet": true,
+      "phone": true
+    }
+  },
+  "sap.ui5": {
+    "flexEnabled": true,
+    "dependencies": {
+      "minUI5Version": "1.143.0",
+      "libs": {
+        "sap.m": {},
+        "sap.ui.core": {},
+        "sap.fe.templates": {}
+      }
+    },
+    "contentDensities": {
+      "compact": true,
+      "cozy": true
+    },
+    "models": {
+      "i18n": {
+        "type": "sap.ui.model.resource.ResourceModel",
+        "settings": {
+          "bundleName": "patient.i18n.i18n"
+        }
+      },
+      "": {
+        "dataSource": "mainService",
+        "preload": true,
+        "settings": {
+          "operationMode": "Server",
+          "autoExpandSelect": true,
+          "earlyRequests": true
+        }
+      },
+      "@i18n": {
+        "type": "sap.ui.model.resource.ResourceModel",
+        "uri": "i18n/i18n.properties"
+      }
+    },
+    "resources": {
+      "css": []
+    },
+    "routing": {
+      "config": {},
+      "routes": [
+        {
+          "pattern": ":?query:",
+          "name": "patientList",
+          "target": "patientList"
+        },
+        {
+          "pattern": "patient({key}):?query:",
+          "name": "patientObjectPage",
+          "target": "patientObjectPage"
+        }
+      ],
+      "targets": {
+        "patientList": {
+          "type": "Component",
+          "id": "patientList",
+          "name": "sap.fe.templates.ListReport",
+          "options": {
+            "settings": {
+              "contextPath": "/patient",
+              "variantManagement": "Page",
+              "navigation": {
+                "patient": {
+                  "detail": {
+                    "route": "patientObjectPage"
+                  }
+                }
+              },
+              "controlConfiguration": {
+                "@com.sap.vocabularies.UI.v1.LineItem": {
+                  "tableSettings": {
+                    "type": "ResponsiveTable"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "patientObjectPage": {
+          "type": "Component",
+          "id": "patientObjectPage",
+          "name": "sap.fe.templates.ObjectPage",
+          "options": {
+            "settings": {
+              "editableHeaderContent": false,
+              "contextPath": "/patient",
+              "navigation": {},
+              "content": {
+                "header": {
+                  "actions": {
+                    "total": {
+                      "press": "patient.ext.controller.Total.Total",
+                      "visible": true,
+                      "enabled": true,
+                      "text": "total",
+                      "position": {
+                        "placement": "Before",
+                        "anchor": "EditAction"
+                      }
+                    },
+                    "showtotal": {
+                      "press": "patient.ext.controller.Showtotal.Showtotal",
+                      "visible": true,
+                      "enabled": true,
+                      "text": "showTotal",
+                      "position": {
+                        "placement": "After",
+                        "anchor": "DeleteAction"
+                      }
+                    }
+                  }
+                },
+                "body": {
+                  "sections": {
+                    "Fragments": {
+                      "template": "patient.ext.fragment.Fragments",
+                      "position": {
+                        "placement": "After",
+                        "anchor": "visit"
+                      },
+                      "title": "Fragments"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "extends": {
+      "extensions": {
+        "sap.ui.controllerExtensions": {
+          "sap.fe.templates.ListReport.ListReportController": {
+            "controllerName": "patient.ext.controller.Handler"
+          },
+          "sap.fe.templates.ObjectPage.ObjectPageController": {
+            "controllerName": "patient.ext.controller.HandlerObj"
+          }
+        }
+      }
+    }
+  },
+  "sap.fiori": {
+    "registrationIds": [],
+    "archeType": "transactional"
+  }
+}
